@@ -23,7 +23,7 @@
 
 ## Flipper Zero
 
-本次使用固件为 **Unleashed `unlshd-094e`**。研究目录中的 JS 脚本需要 `subghz` JavaScript 模块；网页控制台使用配套的 [FZ 原生应用](native/README.md)，当前按 **F7 API `88.19`** 编译。其他固件或版本尚未完成兼容性验证。
+此前实机测试使用 **Unleashed `unlshd-094e`**（F7 API `88.19`）。网页控制台配套的 [FZ 原生应用](native/README.md) 现使用 **Unleashed `unlshd-098` SDK**（F7 API `88.39`）编译，新构建尚未复测。研究目录中的 JS 脚本需要 `subghz` JavaScript 模块。
 
 ## 网页控制台
 
@@ -35,11 +35,11 @@
 
 此前相同 3 帧配置的 USB CLI 测速约 **216 ms／次（4.63 次／秒）**，这是旧版原生短帧路径的实测参考，新版普通发送尚未重新做实机测速。构建、按键和协议说明见 [native/README.md](native/README.md)。功率保持 `PA=07`。
 
-构建环境使用 **Node.js 24.22.2** 和 **npm 12.2.1**；Node 版本记录在 `web/.node-version`。
+构建环境使用 **Node.js 26.15.1** 和 **npm 12.2.3**。Node 版本记录在 `web/.node-version`。
 
 ```sh
 cd web
-npm install --global npm@12.2.1
+npm install --global npm@12.2.3
 npm ci
 npm run dev
 ```

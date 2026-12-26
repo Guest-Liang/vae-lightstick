@@ -2,7 +2,7 @@
 
 常驻的 `VAE Lightstick` 应用，通过 FZ 现有 USB CLI 接收八组颜色，在内存中生成 LED17 波形，并使用内置 CC1101、定时器／DMA 异步发射。
 
-本次构建面向 **Unleashed `unlshd-094e`／F7 API `88.19`**。网页包含配套二进制，连接时校验设备上的文件，按需安装后自动启动。无需重新刷固件，无需新增硬件。
+当前构建使用 **Unleashed `unlshd-098` SDK（F7 API `88.39`）**。网页包含配套二进制，连接时校验设备上的文件，按需安装后自动启动。网页只更新应用，不会刷写固件。此前实机测试使用 `unlshd-094e`（F7 API `88.19`），新构建尚未复测。
 
 ## 使用
 
@@ -29,13 +29,13 @@
 
 ## 本地构建
 
-需要 Python、[uFBT](https://github.com/flipperdevices/flipperzero-ufbt) 和匹配固件的 SDK。本次使用 uFBT **0.2.6**；SDK 固定使用当前已验证固件的版本。
+需要 Python、[uFBT 0.2.6](https://github.com/flipperdevices/flipperzero-ufbt) 和 [Unleashed `unlshd-098` 的 F7 SDK](https://github.com/DarkFlippers/unleashed-firmware/releases/tag/unlshd-098)。
 
 在本目录运行：
 
 ```sh
 python -m pip install ufbt==0.2.6
-python -m ufbt update --hw-target f7 --url https://github.com/DarkFlippers/unleashed-firmware/releases/download/unlshd-094/flipper-z-f7-sdk-unlshd-094.zip
+python -m ufbt update --hw-target f7 --url https://github.com/DarkFlippers/unleashed-firmware/releases/download/unlshd-098/flipper-z-f7-sdk-unlshd-098.zip
 python -m ufbt
 python package.py
 ```
@@ -47,7 +47,7 @@ uFBT 默认将工具链与 SDK 缓存放在用户目录；如需隔离构建，�
 本次 SDK 下载文件 SHA-256：
 
 ```text
-50d78cb269c796dd3f25df68e5704db817783f855a466ea0399eeee4c2ae806f
+0bf7890db76aa8422816eb3efda02d4ce4b35b79f872831ec00137278e827033
 ```
 
 ## USB 命令
@@ -101,5 +101,5 @@ vae effect 1 192 0303030303030fc3 1000 5
 射频寄存器配置沿用项目已有的 Unleashed Ook650 配置与 TI `07` 功率条目；原生应用结构、CLI 协议、内存缓存和网页接入为本项目新增。没有将上游灯棒控制程序或固件 C 文件整段复制到本应用。调用的是固件提供的 API，参考资料：
 
 - [原生 Sub-GHz 异步发射接口](https://developer.flipper.net/flipperzero/doxygen/furi__hal__subghz_8h.html)
-- [当前固件的 CLI 注册接口](https://github.com/DarkFlippers/unleashed-firmware/blob/2f62b3ab5d767c41e09ab17c6b5fbd175c8c4c85/lib/toolbox/cli/cli_registry.h)
-- [当前固件的 FAP 元数据定义](https://github.com/DarkFlippers/unleashed-firmware/blob/2f62b3ab5d767c41e09ab17c6b5fbd175c8c4c85/scripts/fbt/elfmanifest.py)
+- [当前固件的 CLI 注册接口](https://github.com/DarkFlippers/unleashed-firmware/blob/61c2ebf14d177128529fa8a1721f0302863a965e/lib/toolbox/cli/cli_registry.h)
+- [当前固件的 FAP 元数据定义](https://github.com/DarkFlippers/unleashed-firmware/blob/61c2ebf14d177128529fa8a1721f0302863a965e/scripts/fbt/elfmanifest.py)

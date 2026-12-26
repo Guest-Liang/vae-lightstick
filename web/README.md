@@ -6,9 +6,9 @@ Vue + TypeScript 单页应用，通过浏览器的 Web Serial（电脑串口）�
 
 ## 本地运行
 
-需要 **Node.js 24 LTS**、**npm 12.2.1 或更新版本**，以及支持相应 USB 接口的 Chrome 或 Edge。
+需要 **Node.js 26 LTS**、**npm 12.2.3 或更新版本**，以及支持相应 USB 接口的 Chrome 或 Edge。
 
-本项目固定使用 **Node.js 24.22.2**，版本记录在 `.node-version`；`package.json` 的 `engines.node` 限定为 `^24.22.2`，`packageManager` 记录 `npm@12.2.1`。
+本项目固定使用 **Node.js 26.15.1**，版本记录在 `.node-version`。`package.json` 的 `engines.node` 限定为 `^26.15.1`，`packageManager` 记录 `npm@12.2.3`。
 
 在本目录运行：
 
@@ -27,7 +27,7 @@ USB 直连直接使用 FZ 的 CDC-ACM 数据接口，不依赖 Android 系统是
 
 电脑继续使用 **电脑 USB 串口**；桌面系统的 CDC 驱动可能已经占用 USB 接口，USB 直连不作为桌面默认路径。普通 iPhone Safari 没有这两种网页 USB 接口，不能因更换为 USB-C 就使用本页面连接 FZ。
 
-网页使用配套的 [FZ 原生应用](../native/README.md)，目前按 Unleashed `unlshd-094e`／F7 API `88.19` 编译，应用通信协议为 `2`。连接时读取 `device_info`、检查 SD 卡，校验设备上的应用文件，按需安装并启动，收到握手及状态回复后才显示已连接。同一版本的应用已经在运行时，直接恢复连接；文件不同才退出旧应用并更新。安装的是当前网页构建配套的 FAP。
+网页配套的 [FZ 原生应用](../native/README.md) 使用 Unleashed `unlshd-098` SDK（F7 API `88.39`）编译，应用通信协议仍为 `2`。连接时读取 `device_info`、检查 SD 卡，校验设备上的应用文件，按需安装并启动，收到握手及状态回复后才显示已连接。同一版本的应用已经在运行时，直接恢复连接；文件不同才退出旧应用并更新。安装的是当前网页构建配套的 FAP。
 
 ## 使用
 
